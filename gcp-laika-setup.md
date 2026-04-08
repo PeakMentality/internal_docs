@@ -4,7 +4,8 @@
 
 - **Project Name:** Laika
 - **Console:** https://console.cloud.google.com
-- **APIs Enabled:** Gmail API, Google Calendar API
+- **APIs Enabled:** Gmail API, Google Calendar API, Google Drive API
+- **OAuth Client ID:** 902188224457-dd7lrgfkdrmsalm2b7cbtmv75q7qfaia.apps.googleusercontent.com
 - **OAuth Type:** Desktop App
 - **Consent Screen:** External (Testing mode)
 
@@ -22,19 +23,27 @@
 - `https://www.googleapis.com/auth/gmail.readonly`
 - `https://www.googleapis.com/auth/calendar`
 - `https://www.googleapis.com/auth/calendar.events`
+- `https://www.googleapis.com/auth/drive`
 
 ## CLI Tool
 
-Using [gogcli](https://github.com/steipete/gogcli) (`gog`) for Gmail and Calendar access from the terminal.
+Using [gogcli](https://github.com/steipete/gogcli) (`gog`) for Gmail, Calendar, and Drive access from the terminal.
 
 ### Setup Steps
 
 1. Install: `brew install gogcli` (or build from source with Go 1.24+)
-2. Import credentials: `gog auth credentials ~/path/to/client_secret_XXXX.json`
+2. Import credentials: `gog auth credentials ~/Downloads/client_secret_902188224457-dd7lrgfkdrmsalm2b7cbtmv75q7qfaia.apps.googleusercontent.com.json`
 3. Authenticate each account:
-   - `gog auth login --email admin@peakmentalitycoaching.com`
-   - `gog auth login --email tonjewynjones@gmail.com`
+   - `gog auth login --account admin@peakmentalitycoaching.com --services gmail,calendar,drive`
+   - `gog auth login --account tonjewynjones@gmail.com --services gmail,calendar,drive`
 4. Verify: `gog auth list`
+
+### Connected Accounts (verified 2026-03-26)
+
+| Account | Client | Services | Auth |
+|---|---|---|---|
+| admin@peakmentalitycoaching.com | default | gmail,calendar,drive | oauth |
+| tonjewynjones@gmail.com | default | gmail,calendar,drive | oauth |
 
 ### Usage Examples
 
